@@ -9,7 +9,7 @@ class Subject(models.Model):
 class Teacher(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
-    subjects = models.ForeignKey(Subject, on_delete=models.CASCADE)
+    subjects = models.ForeignKey(Subject)
     def __str__(self):
         return f"{self.first_name} {self.last_name}"
 
@@ -37,7 +37,7 @@ class Schedule(models.Model):
    
 
     def __str__(self):
-        return f"{self.subject.name} - {self.teacher.first_name} {self.teacher.last_name} - {self.class_room.name} - {self.day_of_week} {self.start_time}-{self.end_time}"
+        return f"{self.subject.name} - {self.teacher.first_name} {self.teacher.last_name} - {self.class_room.name} - {self.day_of_week} {self.start_time}"
 
 class Grade(models.Model):
     student = models.ForeignKey(Student, on_delete=models.CASCADE)
